@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/objects/contraption_body.gd" id="1_body"]
+[ext_resource type="Script" path="res://src/components/part_unit.gd" id="2_part"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_main"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mat"]
+albedo_color = Color(0.55, 0.35, 0.75, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_main"]
+material = SubResource("StandardMaterial3D_mat")
+size = Vector3(1, 1, 1)
+
+[node name="PartCube" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_main")
+
+[node name="PartUnit" type="Node3D" parent="." node_paths=PackedStringArray("collision_shape", "snap_points_root")]
+script = ExtResource("2_part")
+part_name = "Cubo di Quarzo"
+part_mass = 12.0
+collision_shape = NodePath("../CollisionShape3D")
+snap_points_root = NodePath("SnapPoints")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PartUnit"]
+mesh = SubResource("BoxMesh_main")
+
+[node name="SnapPoints" type="Node3D" parent="PartUnit"]
+
+[node name="Top" type="Marker3D" parent="PartUnit/SnapPoints"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+
+[node name="Bottom" type="Marker3D" parent="PartUnit/SnapPoints"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.5, 0)
+
+[node name="Front" type="Marker3D" parent="PartUnit/SnapPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="Back" type="Marker3D" parent="PartUnit/SnapPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.5)
+
+[node name="Left" type="Marker3D" parent="PartUnit/SnapPoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.5, 0, 0)
+
+[node name="Right" type="Marker3D" parent="PartUnit/SnapPoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.5, 0, 0)

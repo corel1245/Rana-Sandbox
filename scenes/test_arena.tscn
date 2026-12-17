@@ -1,0 +1,176 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player_scene"]
+[ext_resource type="Script" path="res://src/ui/minimal_hud.gd" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_cube.tscn" id="3_cube"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_plank.tscn" id="4_plank"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_iron.tscn" id="5_iron"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_ice.tscn" id="6_ice"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_rubber.tscn" id="7_rubber"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_monolith.tscn" id="8_monolith"]
+[ext_resource type="PackedScene" path="res://scenes/objects/part_rubber_damped.tscn" id="9_rubber_damped"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.29, 0.48, 0.68, 1)
+sky_horizon_color = Color(0.68, 0.78, 0.82, 1)
+ground_bottom_color = Color(0.18, 0.22, 0.2, 1)
+ground_horizon_color = Color(0.55, 0.62, 0.58, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ssao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.32, 0.42, 0.36, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_platform"]
+albedo_color = Color(0.58, 0.44, 0.29, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.55, 0.35, 0.75, 1)
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 2, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector3(40, 2, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step1"]
+size = Vector3(3, 0.8, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step1"]
+material = SubResource("StandardMaterial3D_platform")
+size = Vector3(3, 0.8, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step2"]
+size = Vector3(3, 2.2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step2"]
+material = SubResource("StandardMaterial3D_platform")
+size = Vector3(3, 2.2, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(3, 3.6, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+material = SubResource("StandardMaterial3D_accent")
+size = Vector3(3, 3.6, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(3, 0.6, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+material = SubResource("StandardMaterial3D_platform")
+size = Vector3(3, 0.6, 6)
+
+[node name="TestArena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.42625, 0.383798, 0, 0.669131, 0.743145, -0.573576, -0.608749, 0.54812, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Step1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.4, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Step1"]
+shape = SubResource("BoxShape3D_step1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Step1"]
+mesh = SubResource("BoxMesh_step1")
+
+[node name="Step2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.1, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Step2"]
+shape = SubResource("BoxShape3D_step2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Step2"]
+mesh = SubResource("BoxMesh_step2")
+
+[node name="TallPillar" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TallPillar"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TallPillar"]
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="Ramp" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, -5, 0.7, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("BoxShape3D_ramp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp"]
+mesh = SubResource("BoxMesh_ramp")
+
+[node name="Cube1" parent="." instance=ExtResource("3_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.6, 0)
+
+[node name="Cube2" parent="." instance=ExtResource("3_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Cube3" parent="." instance=ExtResource("3_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.6, 0)
+
+[node name="Plank1" parent="." instance=ExtResource("4_plank")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.3, 2.2)
+
+[node name="Plank2" parent="." instance=ExtResource("4_plank")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.3, 2.2)
+
+[node name="Plank3" parent="." instance=ExtResource("4_plank")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.3, 2.2)
+
+[node name="Plank4" parent="." instance=ExtResource("4_plank")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.3, 2.2)
+
+[node name="IronBlock" parent="." instance=ExtResource("5_iron")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.6, 0)
+
+[node name="IceSlab1" parent="." instance=ExtResource("6_ice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.2, -5.8)
+
+[node name="IceSlab2" parent="." instance=ExtResource("6_ice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.3, 4.2)
+
+[node name="RubberBlock1" parent="." instance=ExtResource("7_rubber")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 2.5, 0)
+
+[node name="RubberBlock2" parent="." instance=ExtResource("7_rubber")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0.6, 1.5)
+
+[node name="MonolithBlock" parent="." instance=ExtResource("8_monolith")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.85, 0.5)
+
+[node name="RubberDampedBlock" parent="." instance=ExtResource("9_rubber_damped")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0.6, 3.0)
+
+[node name="Player" parent="." instance=ExtResource("1_player_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 5.5)
+
+[node name="MinimalHud" type="CanvasLayer" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_hud")
+player = NodePath("../Player")

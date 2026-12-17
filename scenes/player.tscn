@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://c6mlpsiqiqbts"]
+
+[ext_resource type="Script" uid="uid://l717hpk6r4c0" path="res://src/player/player_controller.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://bpvtk05scis1i" path="res://src/player/camera_rig.gd" id="2_cam"]
+[ext_resource type="Script" uid="uid://tkxu4r68j4my" path="res://src/player/grabber.gd" id="3_grab"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.42
+height = 1.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_release_check"]
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_copper"]
+albedo_color = Color(0.68, 0.42, 0.25, 1)
+metallic = 0.45
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+material = SubResource("StandardMaterial3D_copper")
+size = Vector3(0.22, 0.18, 0.34)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chassis"]
+material = SubResource("StandardMaterial3D_copper")
+top_radius = 0.42
+bottom_radius = 0.48
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frog"]
+albedo_color = Color(0.25, 0.72, 0.34, 1)
+roughness = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_frog"]
+material = SubResource("StandardMaterial3D_frog")
+radius = 0.24
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(0.95, 0.9, 0.25, 1)
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = SubResource("StandardMaterial3D_eye")
+radius = 0.065
+height = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+transparency = 1
+albedo_color = Color(0.68, 0.88, 1, 0.3)
+roughness = 0.08
+
+[sub_resource type="SphereMesh" id="SphereMesh_dome"]
+material = SubResource("StandardMaterial3D_glass")
+radius = 0.42
+height = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_claw"]
+material = SubResource("StandardMaterial3D_copper")
+size = Vector3(0.12, 0.12, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beam"]
+shading_mode = 0
+albedo_color = Color(0.35, 0.95, 0.72, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam"]
+material = SubResource("StandardMaterial3D_beam")
+size = Vector3(0.03, 0.03, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snap"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.25, 1, 0.45, 0.85)
+
+[sub_resource type="SphereMesh" id="SphereMesh_snap"]
+material = SubResource("StandardMaterial3D_snap")
+radius = 0.075
+height = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_snap_link"]
+material = SubResource("StandardMaterial3D_snap")
+size = Vector3(0.035, 0.035, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=862347752 node_paths=PackedStringArray("visual_rig", "foot_left", "foot_right", "first_person_claw", "camera_rig", "grabber")]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+visual_rig = NodePath("VisualRig")
+foot_left = NodePath("VisualRig/FootLeft")
+foot_right = NodePath("VisualRig/FootRight")
+first_person_claw = NodePath("FirstPersonPivot/FirstPersonClaw")
+camera_rig = NodePath("CameraRig")
+grabber = NodePath("Grabber")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1532596122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="ReleaseOverlapArea" type="Area3D" parent="." unique_id=1176197629]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReleaseOverlapArea" unique_id=1409933482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_release_check")
+
+[node name="VisualRig" type="Node3D" parent="." unique_id=1654412392]
+
+[node name="FootLeft" type="MeshInstance3D" parent="VisualRig" unique_id=1213581974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.1, 0)
+mesh = SubResource("BoxMesh_foot")
+
+[node name="FootRight" type="MeshInstance3D" parent="VisualRig" unique_id=1336369145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.1, 0)
+mesh = SubResource("BoxMesh_foot")
+
+[node name="Chassis" type="MeshInstance3D" parent="VisualRig" unique_id=632241983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_chassis")
+
+[node name="FrogBody" type="MeshInstance3D" parent="VisualRig" unique_id=979414515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("SphereMesh_frog")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="VisualRig/FrogBody" unique_id=676844069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.16, -0.18)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeRight" type="MeshInstance3D" parent="VisualRig/FrogBody" unique_id=1639935968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.16, -0.18)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="DomeGlass" type="MeshInstance3D" parent="VisualRig" unique_id=101703395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+mesh = SubResource("SphereMesh_dome")
+
+[node name="ClawStub" type="MeshInstance3D" parent="VisualRig" unique_id=877198936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.56, -0.28)
+mesh = SubResource("BoxMesh_claw")
+
+[node name="ClawMuzzleTP" type="Marker3D" parent="VisualRig/ClawStub" unique_id=658111680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.26)
+
+[node name="FirstPersonPivot" type="Node3D" parent="." unique_id=1736004055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="FirstPersonCamera" type="Camera3D" parent="FirstPersonPivot" unique_id=572621347]
+current = true
+
+[node name="FirstPersonClaw" type="Node3D" parent="FirstPersonPivot" unique_id=1990932431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, -0.32, -0.45)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="FirstPersonPivot/FirstPersonClaw" unique_id=1086479076]
+mesh = SubResource("BoxMesh_claw")
+
+[node name="ClawMuzzleFP" type="Marker3D" parent="FirstPersonPivot/FirstPersonClaw" unique_id=855395303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.26)
+
+[node name="ThirdPersonPivot" type="Node3D" parent="." unique_id=405836641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="ThirdPersonArm" type="SpringArm3D" parent="ThirdPersonPivot" unique_id=1370808744]
+spring_length = 3.8
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="ThirdPersonPivot/ThirdPersonArm" unique_id=183617619]
+fov = 70.0
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1506619094 node_paths=PackedStringArray("player_body", "visual_rig", "first_person_pivot", "first_person_camera", "first_person_claw", "third_person_pivot", "third_person_arm", "third_person_camera")]
+script = ExtResource("2_cam")
+player_body = NodePath("..")
+visual_rig = NodePath("../VisualRig")
+first_person_pivot = NodePath("../FirstPersonPivot")
+first_person_camera = NodePath("../FirstPersonPivot/FirstPersonCamera")
+first_person_claw = NodePath("../FirstPersonPivot/FirstPersonClaw")
+third_person_pivot = NodePath("../ThirdPersonPivot")
+third_person_arm = NodePath("../ThirdPersonPivot/ThirdPersonArm")
+third_person_camera = NodePath("../ThirdPersonPivot/ThirdPersonArm/ThirdPersonCamera")
+
+[node name="Grabber" type="Node3D" parent="." unique_id=389601065 node_paths=PackedStringArray("player_body", "hold_origin_pivot", "camera_rig", "claw_muzzle_fp", "claw_muzzle_tp", "grab_beam", "snap_dot_a", "snap_dot_b", "snap_link", "release_check_area")]
+script = ExtResource("3_grab")
+player_body = NodePath("..")
+hold_origin_pivot = NodePath("../FirstPersonPivot")
+camera_rig = NodePath("../CameraRig")
+claw_muzzle_fp = NodePath("../FirstPersonPivot/FirstPersonClaw/ClawMuzzleFP")
+claw_muzzle_tp = NodePath("../VisualRig/ClawStub/ClawMuzzleTP")
+grab_beam = NodePath("../GrabBeam")
+snap_dot_a = NodePath("../SnapDotA")
+snap_dot_b = NodePath("../SnapDotB")
+snap_link = NodePath("../SnapLink")
+release_check_area = NodePath("../ReleaseOverlapArea")
+
+[node name="GrabBeam" type="MeshInstance3D" parent="." unique_id=1248266391]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("BoxMesh_beam")
+
+[node name="SnapDotA" type="MeshInstance3D" parent="." unique_id=615528705]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("SphereMesh_snap")
+
+[node name="SnapDotB" type="MeshInstance3D" parent="." unique_id=1635304290]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("SphereMesh_snap")
+
+[node name="SnapLink" type="MeshInstance3D" parent="." unique_id=1561209639]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("BoxMesh_snap_link")
+
+[node name="ChassisMounts" type="Node3D" parent="." unique_id=1247834271]
